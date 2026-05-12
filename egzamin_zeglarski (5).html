@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Egzamin na Żeglarza Jachtowego — Trening</title>
+<style>
+:root{
+  --navy:#0a2540;
+  --navy-deep:#06192e;
+  --sea:#1a4f7a;
+  --foam:#e8f0f5;
+  --paper:#f5efe4;
+  --paper-dark:#ebe2d2;
+  --ink:#0a1622;
+  --rope:#b8924f;
+  --rope-light:#d4ae6b;
+  --signal-red:#c0392b;
+  --signal-green:#27744d;
+  --signal-yellow:#e8b830;
+  --line:rgba(10,22,34,0.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100vh}
+body{
+  font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  background-image:
+    radial-gradient(ellipse at top left, rgba(26,79,122,0.08), transparent 50%),
+    radial-gradient(ellipse at bottom right, rgba(184,146,79,0.1), transparent 50%);
+  min-height:100vh;
+  position:relative;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.04 0'/></filter><rect width='120' height='120' filter='url(%23n)'/></svg>");
+  pointer-events:none;
+  z-index:0;
+  opacity:0.6;
+}
+.wrap{
+  max-width:880px;
+  margin:0 auto;
+  padding:32px 24px 80px;
+  position:relative;
+  z-index:1;
+}
+
+/* ========== HEADER ========== */
+.masthead{
+  border-top:3px double var(--ink);
+  border-bottom:1px solid var(--ink);
+  padding:18px 0 14px;
+  margin-bottom:32px;
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.masthead .title{
+  font-family:Georgia, 'Times New Roman', serif;
+  font-weight:800;
+  font-size:clamp(28px,4.5vw,44px);
+  line-height:0.95;
+  letter-spacing:-0.02em;
+}
+.masthead .title em{
+  font-style:italic;
+  font-weight:400;
+  color:var(--sea);
+}
+.masthead .meta{
+  font-family:'SF Mono', Menlo, Consolas, monospace;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:0.15em;
+  color:var(--sea);
+  text-align:right;
+}
+.compass{
+  width:48px;height:48px;
+  flex-shrink:0;
+  color:var(--rope);
+}
+
+/* ========== START SCREEN ========== */
+.card{
+  background:rgba(255,253,248,0.85);
+  border:1px solid var(--line);
+  border-radius:2px;
+  padding:36px 32px;
+  box-shadow:0 1px 0 rgba(255,255,255,0.7) inset, 0 20px 40px -30px rgba(10,22,34,0.3);
+}
+.intro h2{
+  font-family:Georgia, 'Times New Roman', serif;
+  font-weight:600;
+  font-size:24px;
+  margin-bottom:12px;
+  letter-spacing:-0.01em;
+}
+.intro p{
+  font-size:15px;
+  line-height:1.6;
+  color:#2a3a48;
+  max-width:60ch;
+  margin-bottom:14px;
+}
+.rules{
+  background:var(--paper-dark);
+  border-left:3px solid var(--rope);
+  padding:18px 22px;
+  margin:22px 0 28px;
+  font-size:14px;
+}
+.rules ul{list-style:none}
+.rules li{
+  padding:5px 0;
+  display:flex;
+  gap:10px;
+  align-items:baseline;
+}
+.rules li::before{
+  content:"◆";
+  color:var(--rope);
+  font-size:9px;
+  flex-shrink:0;
+}
+.rules strong{font-weight:600;color:var(--navy)}
+
+.btn{
+  font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-weight:600;
+  font-size:14px;
+  text-transform:uppercase;
+  letter-spacing:0.12em;
+  padding:14px 28px;
+  background:var(--ink);
+  color:var(--paper);
+  border:none;
+  cursor:pointer;
+  border-radius:1px;
+  transition:all 0.2s ease;
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+.btn:hover{
+  background:var(--sea);
+  transform:translateY(-1px);
+  box-shadow:0 8px 16px -8px rgba(10,22,34,0.4);
+}
+.btn:active{transform:translateY(0)}
+.btn.ghost{
+  background:transparent;
+  color:var(--ink);
+  border:1px solid var(--ink);
+}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.btn .arrow{font-size:16px;transition:transform 0.2s}
+.btn:hover .arrow{transform:translateX(3px)}
+
+/* ========== EXAM SCREEN ========== */
+.progress-bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:18px;
+  font-family:'SF Mono', Menlo, Consolas, monospace;
+  font-size:12px;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--sea);
+}
+.progress-bar .counter{font-weight:600;color:var(--ink)}
+.bar-track{
+  height:3px;
+  background:var(--paper-dark);
+  border-radius:2px;
+  overflow:hidden;
+  margin-bottom:24px;
+  position:relative;
+}
+.bar-fill{
+  height:100%;
+  background:linear-gradient(90deg,var(--sea),var(--navy));
+  width:0%;
+  transition:width 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+
+.q-card{
+  background:rgba(255,253,248,0.92);
+  border:1px solid var(--line);
+  padding:32px 30px;
+  position:relative;
+}
+.q-card::before{
+  content:"";
+  position:absolute;
+  top:0;left:0;
+  width:60px;height:3px;
+  background:var(--rope);
+}
+.q-cat{
+  font-family:'SF Mono', Menlo, Consolas, monospace;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:0.18em;
+  color:var(--rope);
+  margin-bottom:14px;
+  font-weight:600;
+}
+.q-text{
+  font-family:Georgia, 'Times New Roman', serif;
+  font-size:21px;
+  line-height:1.4;
+  font-weight:500;
+  margin-bottom:26px;
+  letter-spacing:-0.005em;
+}
+.options{display:flex;flex-direction:column;gap:10px}
+.opt{
+  background:var(--paper);
+  border:1px solid var(--line);
+  padding:14px 18px 14px 50px;
+  cursor:pointer;
+  font-size:15px;
+  line-height:1.5;
+  position:relative;
+  transition:all 0.15s ease;
+  text-align:left;
+  font-family:inherit;
+  color:var(--ink);
+  width:100%;
+}
+.opt:hover{
+  border-color:var(--sea);
+  background:#fff;
+  transform:translateX(2px);
+}
+.opt::before{
+  content:"";
+  position:absolute;
+  left:18px;
+  top:50%;
+  transform:translateY(-50%);
+  width:18px;height:18px;
+  border:1.5px solid var(--sea);
+  border-radius:50%;
+  background:#fff;
+}
+.opt.selected{
+  border-color:var(--navy);
+  background:#fff;
+  box-shadow:inset 3px 0 0 var(--navy);
+}
+.opt.selected::before{
+  background:var(--navy);
+  box-shadow:inset 0 0 0 3px #fff;
+}
+
+.q-actions{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:24px;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.q-skip{
+  background:none;
+  border:none;
+  color:var(--sea);
+  font-family:'SF Mono', Menlo, Consolas, monospace;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:0.12em;
+  cursor:pointer;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.q-skip:hover{color:var(--ink)}
+
+/* ========== RESULTS ========== */
+.result-hero{
+  text-align:center;
+  padding:32px 16px 28px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:32px;
+}
+.score-num{
+  font-family:Georgia, 'Times New Roman', serif;
+  font-size:clamp(56px,12vw,96px);
+  font-weight:800;
+  line-height:1;
+  letter-spacing:-0.04em;
+}
+.score-num .of{
+  color:var(--rope);
+  font-weight:400;
+  font-style:italic;
+}
+.score-pct{
+  font-family:'SF Mono', Menlo, Consolas, monospace;
+  font-size:14px;
+  color:var(--sea);
+  letter-spacing:0.15em;
+  margin-top:6px;
+}
+.verdict{
+  display:inline-block;
+  padding:10px 28px;
+  margin-top:22px;
+  font-family:Georgia, 'Times New Roman', serif;
+  font-style:italic;
+  font-size:22px;
+  letter-spacing:-0.01em;
+}
+.verdict.pass{
+  background:var(--signal-green);
+  color:#fff;
+}
+.verdict.fail{
+  background:var(--signal-red);
+  color:#fff;
+}
+.verdict-sub{
+  font-family:'SF Mono', Menlo, Consolas, monospace;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:0.18em;
+  color:var(--sea);
+  margin-top:14px;
+}
+
+.mistakes-header{
+  font-family:Georgia, 'Times New Roman', serif;
+  font-size:22px;
+  font-weight:600;
+  margin-bottom:6px;
+}
+.mistakes-sub{
+  font-family:'SF Mono', Menlo, Consolas, monospace;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:0.15em;
+  color:var(--sea);
+  margin-bottom:22px;
+}
+.mistake{
+  background:rgba(255,253,248,0.7);
+  border:1px solid var(--line);
+  border-left:3px solid var(--signal-red);
+  padding:18px 22px;
+  margin-bottom:14px;
+}
+.mistake.unanswered{border-left-color:var(--rope)}
+.mistake-cat{
+  font-family:'SF Mono', Menlo, Consolas, monospace;
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:0.15em;
+  color:var(--rope);
+  margin-bottom:8px;
+  font-weight:600;
+}
+.mistake-q{
+  font-family:Georgia, 'Times New Roman', serif;
+  font-size:17px;
+  font-weight:500;
+  line-height:1.4;
+  margin-bottom:14px;
+}
+.mistake-row{
+  display:flex;
+  gap:10px;
+  align-items:baseline;
+  font-size:14px;
+  line-height:1.5;
+  padding:6px 0;
+}
+.mistake-row .label{
+  font-family:'SF Mono', Menlo, Consolas, monospace;
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:0.12em;
+  width:90px;
+  flex-shrink:0;
+  font-weight:600;
+}
+.mistake-row.wrong .label{color:var(--signal-red)}
+.mistake-row.right .label{color:var(--signal-green)}
+.mistake-row.skipped .label{color:var(--rope)}
+.mistake-row .text{flex:1}
+.mistake-row.right .text{font-weight:500}
+
+.results-actions{
+  margin-top:32px;
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.all-correct{
+  text-align:center;
+  padding:28px;
+  font-family:Georgia, 'Times New Roman', serif;
+  font-style:italic;
+  font-size:20px;
+  color:var(--signal-green);
+  background:rgba(39,116,77,0.06);
+  border:1px solid rgba(39,116,77,0.2);
+}
+
+.summary-stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  background:var(--line);
+  border:1px solid var(--line);
+  margin-bottom:28px;
+}
+.stat{
+  background:var(--paper);
+  padding:18px 14px;
+  text-align:center;
+}
+.stat .num{
+  font-family:Georgia, 'Times New Roman', serif;
+  font-size:32px;
+  font-weight:700;
+  line-height:1;
+}
+.stat .lbl{
+  font-family:'SF Mono', Menlo, Consolas, monospace;
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:0.15em;
+  color:var(--sea);
+  margin-top:6px;
+}
+.stat.correct .num{color:var(--signal-green)}
+.stat.wrong .num{color:var(--signal-red)}
+.stat.skipped .num{color:var(--rope)}
+
+/* ========== HIDE / SHOW ========== */
+.screen{display:none}
+.screen.active{display:block;animation:fade 0.4s ease}
+@keyframes fade{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ========== FOOTER ========== */
+.foot{
+  margin-top:48px;
+  padding-top:18px;
+  border-top:1px solid var(--line);
+  text-align:center;
+  font-family:'SF Mono', Menlo, Consolas, monospace;
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:0.18em;
+  color:var(--sea);
+  opacity:0.7;
+}
+.foot .anchor{font-size:14px;color:var(--rope);margin:0 8px}
+
+@media (max-width:600px){
+  .wrap{padding:20px 16px 60px}
+  .card,.q-card{padding:24px 20px}
+  .opt{padding:12px 14px 12px 44px;font-size:14px}
+  .summary-stats{grid-template-columns:1fr 1fr 1fr}
+  .stat .num{font-size:24px}
+  .mistake-row{flex-direction:column;gap:2px}
+  .mistake-row .label{width:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <div>
+      <div class="title">Patent <em>Żeglarza</em><br>Jachtowego</div>
+    </div>
+    <svg class="compass" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
+      <circle cx="24" cy="24" r="22"/>
+      <circle cx="24" cy="24" r="3" fill="currentColor"/>
+      <path d="M24 4 L27 22 L24 24 L21 22 Z" fill="currentColor"/>
+      <path d="M24 44 L21 26 L24 24 L27 26 Z"/>
+      <path d="M4 24 L22 21 L24 24 L22 27 Z"/>
+      <path d="M44 24 L26 27 L24 24 L26 21 Z"/>
+      <text x="24" y="9" font-size="4" fill="currentColor" stroke="none" text-anchor="middle" font-family="serif">N</text>
+    </svg>
+    <div class="meta">
+      Trening<br>
+      Egzaminacyjny
+    </div>
+  </header>
+
+  <!-- ============ START SCREEN ============ -->
+  <section class="screen active" id="screen-start">
+    <div class="card intro">
+      <h2>Witaj na pokładzie</h2>
+      <p>Aplikacja przygotuje Cię do egzaminu na patent żeglarza jachtowego. Każdy nowy test losuje 75 pytań z pełnej puli obejmującej sześć działów wiedzy żeglarskiej.</p>
+      <div class="rules">
+        <ul>
+          <li><span><strong>75 pytań</strong> losowanych z całej puli przy każdym podejściu</span></li>
+          <li><span><strong>Próg zdania:</strong> 65 i więcej poprawnych odpowiedzi</span></li>
+          <li><span><strong>Działy:</strong> Ratownictwo · Meteorologia · Przepisy · Locja · Teoria żeglowania · Budowa jachtu</span></li>
+          <li><span>Po teście zobaczysz wynik oraz wszystkie błędne odpowiedzi z poprawnymi wskazaniami</span></li>
+        </ul>
+      </div>
+      <button class="btn" id="btn-start">Rozpocznij egzamin <span class="arrow">→</span></button>
+    </div>
+  </section>
+
+  <!-- ============ EXAM SCREEN ============ -->
+  <section class="screen" id="screen-exam">
+    <div class="progress-bar">
+      <span>Pytanie <span class="counter" id="q-num">1</span> / 75</span>
+      <span>Próg zdania: 65</span>
+    </div>
+    <div class="bar-track"><div class="bar-fill" id="bar-fill"></div></div>
+
+    <div class="q-card">
+      <div class="q-cat" id="q-cat">Ratownictwo</div>
+      <div class="q-text" id="q-text">…</div>
+      <div class="options" id="q-options"></div>
+      <div class="q-actions">
+        <button class="q-skip" id="btn-skip">Pomiń pytanie →</button>
+        <button class="btn" id="next-btn" disabled style="opacity:0.4;cursor:not-allowed">Dalej <span class="arrow">→</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESULTS SCREEN ============ -->
+  <section class="screen" id="screen-results">
+    <div class="card">
+      <div class="result-hero">
+        <div class="score-num"><span id="score-correct">0</span><span class="of"> / 75</span></div>
+        <div class="score-pct" id="score-pct">0%</div>
+        <div class="verdict" id="verdict">…</div>
+        <div class="verdict-sub" id="verdict-sub">…</div>
+      </div>
+
+      <div class="summary-stats">
+        <div class="stat correct">
+          <div class="num" id="stat-correct">0</div>
+          <div class="lbl">Poprawne</div>
+        </div>
+        <div class="stat wrong">
+          <div class="num" id="stat-wrong">0</div>
+          <div class="lbl">Błędne</div>
+        </div>
+        <div class="stat skipped">
+          <div class="num" id="stat-skipped">0</div>
+          <div class="lbl">Pominięte</div>
+        </div>
+      </div>
+
+      <div id="mistakes-section">
+        <div class="mistakes-header">Pytania do przerobienia</div>
+        <div class="mistakes-sub">— przeglądnij poniższe i utrwal materiał —</div>
+        <div id="mistakes-list"></div>
+      </div>
+
+      <div class="results-actions">
+        <button class="btn" id="btn-restart">Nowy egzamin <span class="arrow">→</span></button>
+        <button class="btn ghost" id="btn-home">Powrót do startu</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="foot">Trening na patent · <span class="anchor">⚓</span> · Żeglarz jachtowy</div>
+
+</div>
+
+<script>
+/* ============================================================
+   BAZA PYTAŃ — żeglarz jachtowy
+   Format: { c: kategoria, q: pytanie, a: [opcje], correct: indeks }
+   ============================================================ */
+const QUESTIONS = [
+/* ===== RATOWNICTWO ===== */
+{c:"Ratownictwo",q:"Na jachcie zarejestrowanym powinny się znajdować środki ratunkowe w ilości:",a:["takiej jak liczba członków załogi","takiej jak liczba osób określona w dowodzie rejestracyjnym","takiej jak ilość członków załogi nie umiejących pływać"],correct:1},
+{c:"Ratownictwo",q:"Na jachcie niezarejestrowanym powinny się znajdować środki ratunkowe w ilości:",a:["co najmniej takiej jak liczba członków załogi","takiej jak liczba członków załogi plus jeden","takiej jak to określono w dowodzie rejestracyjnym"],correct:0},
+{c:"Ratownictwo",q:"Środki asekuracyjne:",a:["zabezpieczają przed utonięciem w każdych warunkach","utrzymują człowieka na powierzchni i podtrzymują nieprzytomnemu głowę na powierzchni","utrzymują człowieka na powierzchni nie zapewniając podtrzymania głowy na powierzchni"],correct:2},
+{c:"Ratownictwo",q:"W kamizelkach asekuracyjnych na jachcie muszą cały czas przebywać:",a:["wszyscy członkowie załogi","tylko osoby niepełnoletnie","tylko osoby nie umiejące pływać"],correct:2},
+{c:"Ratownictwo",q:"Koło ratunkowe musi znajdować się:",a:["na każdym jachcie","na jachcie, o ile jest wpisane w dowód rejestracyjny","na jachcie, jeżeli liczba członków załogi przekracza 5 osób"],correct:0},
+{c:"Ratownictwo",q:"Po wywrotce jachtu najpierw:",a:["zabezpieczamy jacht przed przewróceniem się do góry dnem przez podłożenie koła ratunkowego pod top masztu","umieszczamy załogę na wywróconym jachcie","wydajemy komendę założenia kamizelek i jednocześnie liczymy członków załogi"],correct:2},
+{c:"Ratownictwo",q:"Człowiekowi który wpadł do wody koło ratunkowe rzucamy blisko niego od:",a:["jego strony zawietrznej","jego strony nawietrznej","staramy się rzucić dokładnie na niego"],correct:1},
+{c:"Ratownictwo",q:"Zasada jedna ręka dla jachtu druga dla siebie, stosujemy:",a:["podczas trudnych warunków meteorologicznych","na jachtach mieczowych bez sztormrelingów","podczas wszelkich prac na pokładzie jachtu i poruszania się na jachcie w czasie żeglugi"],correct:2},
+{c:"Ratownictwo",q:"Za pomoc człowiekowi który wypadł za burtę odpowiedzialny jest:",a:["najbliższa placówka WOPR","prowadzący jacht","jedynie lekarz"],correct:1},
+{c:"Ratownictwo",q:"Po ogłoszeniu alarmu opuszczenia jachtu środki asekuracyjne należy założyć:",a:["pod pokładem","na pokładzie","w dowolnym miejscu ale jak najszybciej"],correct:1},
+{c:"Ratownictwo",q:"Pas ratunkowy zakładamy:",a:["pod ubranie","na ubranie","na ubranie ale pod sztormiak"],correct:1},
+{c:"Ratownictwo",q:"Przystępując do stawiania na wodzie innego wywróconego jachtu podpływamy do niego:",a:["od strony masztu","od strony kadłuba","od strony dziobu"],correct:0},
+{c:"Ratownictwo",q:"Po wywrotce na rzece i zabezpieczeniu załogi, ustawiamy jacht:",a:["masztem pod prąd rzeki","masztem z prądem rzeki","masztem w stronę brzegu"],correct:0},
+{c:"Ratownictwo",q:"Gdy nie ma nadziei na nadejście pomocy, nie udało się postawić jachtu, a pozostawanie przy nim stanowi zagrożenie dla życia lub zdrowia:",a:["każdy członek załogi płynie do brzegu na własną rękę","załoga płynie do brzegu w jednej grupie, mając ze sobą tratwę zbudowaną ze środków podręcznych","na brzeg płynie tylko najlepszy pływak, by wezwać pomocy, a reszta oczekuje na niego przy jachcie"],correct:1},
+{c:"Ratownictwo",q:"W przypadku wywrotki innego jachtu:",a:["obowiązkowo ratujemy załogę i jacht","obowiązkowo ratujemy załogę, a sprzęt na życzenie ratowanego, o ile nie stanowi to zagrożenia dla naszej załogi i jachtu","ratujemy tylko i wyłącznie załogę"],correct:1},
+{c:"Ratownictwo",q:"Człowiek któremu rzucono koło ratunkowe powinien:",a:["założyć je przez głowę pod ramiona","trzymać się go dwoma rękami","nie ma znaczenia aby się tylko mocno trzymać"],correct:0},
+{c:"Ratownictwo",q:"Na śródlądziu sztuczne oddychanie i masaż serca, gdy nie przynosi rezultatów, prowadzimy:",a:["przez 30 minut","przez 45 minut","do przybycia lekarza"],correct:2},
+{c:"Ratownictwo",q:"Zmniejszenie utraty ciepła organizmu człowieka przebywającego w wodzie uzyskuje się przez:",a:["podciągnięcie kolan pod brodę i objęcie ich","masowanie ud i ramion w określonych odstępach czasu","wykonywanie jak najwięcej ruchów"],correct:0},
+{c:"Ratownictwo",q:"Pozycja HELP to:",a:["sposób zwiększenia pływalności człowieka","sposób ułożenia ciała w wodzie zmniejszający utratę ciepła w wodzie","sposób udzielania pomocy innym osobom w wodzie"],correct:1},
+{c:"Ratownictwo",q:'Ratownik wyznaczony w trakcie alarmu lub w rozkładzie alarmu "człowiek za burtą":',a:["zakłada kamizelkę ratunkową i zabezpiecza się liną","zajmuje stanowisko przy burcie zawietrznej","zajmuje stanowisko przy burcie nawietrznej"],correct:0},
+{c:"Ratownictwo",q:"Szok termiczny to:",a:["szybka utrata ciepła","przegrzanie organizmu","gwałtowne zwężenie się naczyń krwionośnych"],correct:2},
+{c:"Ratownictwo",q:"Co to jest hipotermia:",a:["wychłodzenie organizmu","przegrzanie organizmu","uodpornienie organizmu na niskie temperatury"],correct:0},
+{c:"Ratownictwo",q:"W przypadku zapalenia się silnika przyczepnego:",a:["gasimy go wodą","natychmiast opuszczamy jacht","gasimy go kocem gaśniczym lub zwykłym, mokrym kocem albo mokrą częścią odzieży"],correct:2},
+{c:"Ratownictwo",q:"Poziome ruchy białą flagą wykonywane przez ratownika ze stacji ratownictwa brzegowego oznaczają?",a:['"Tutaj jest najlepsze miejsce do lądowania"','"Lądowanie tutaj jest nadzwyczaj niebezpieczne"','"Widzimy Was, pomocy udzielimy jak najprędzej"'],correct:1},
+{c:"Ratownictwo",q:"Pionowe ruchy białą flagą wykonywane przez ratownika ze stacji ratownictwa brzegowego oznaczają?",a:['"Tutaj jest najlepsze miejsce do lądowania"','"Nie rozumiem Waszych sygnałów"','"Lądowanie tutaj jest nadzwyczaj niebezpieczne"'],correct:0},
+{c:"Ratownictwo",q:"Co to jest SAR:",a:["służba alarmowa i ratownictwa na akwenach śródlądowych","morska służba poszukiwania i ratownictwa (Search And Rescue)","morska i śródlądowa służba alarmowa i ratownicza"],correct:1},
+{c:"Ratownictwo",q:"Telefon Ośrodków Koordynacji Państwowej Straży Pożarnej to:",a:["110","998","112"],correct:1},
+{c:"Ratownictwo",q:"Telefon ratunkowy WOPR to:",a:["0 601 111 111","0 601 100 100","0 501 111 111"],correct:1},
+{c:"Ratownictwo",q:"W czasie sztormowania na jeziorze na jachcie kabinowym załoga powinna:",a:["przebywać w kokpicie z założonymi kamizelkami ratunkowymi","przebywać w kabinie z założonymi kamizelkami ratunkowymi","przebywać w kokpicie z przygotowanymi do założenia kamizelkami ratunkowymi"],correct:1},
+{c:"Ratownictwo",q:"Gdzie w czasie sztormowania powinny być umieszczone suwklapa i sztorcklapa:",a:["powinny być przygotowane w kokpicie do zamknięcia zejściówki","powinny zamykać szczelnie zejściówkę","na jachtach balastowych nie ma to znaczenia, są to jachty niewywracalne"],correct:1},
+{c:"Ratownictwo",q:"Używając pirotechnicznych środków wzywania pomocy:",a:["odpalamy je po zawietrznej stronie jachtu","odpalamy je po nawietrznej stronie na dziobie","odpalamy je po nawietrznej stronie, na śródokręciu jachtu"],correct:0},
+{c:"Ratownictwo",q:"Jeśli na jachcie wybuchnie pożar to posiadając dwie gaśnice:",a:["gasimy pożar jedną","gasimy pożar jedną trzymając drugą w pogotowiu","gasimy pożar używając obie naraz"],correct:2},
+{c:"Ratownictwo",q:"Jeśli na jachcie w części dziobowej wybuchnie pożar to należy:",a:["ustawić jacht z wiatrem","ustawić jacht na kursie bajdewind","zrobić zwrot przez sztag"],correct:0},
+
+/* ===== METEOROLOGIA ===== */
+{c:"Meteorologia",q:"Izobara to:",a:["linia na mapie łącząca punkty o jednakowej temperaturze","linia na mapie łącząca punkty o jednakowym ciśnieniu","linia na mapie łącząca punkty o jednakowej głębokości"],correct:1},
+{c:"Meteorologia",q:"Linia na mapie łącząca punkty o jednakowym ciśnieniu to:",a:["izobata","izobara","żadna odpowiedź nie jest prawidłowa"],correct:1},
+{c:"Meteorologia",q:"Aneroid służy do pomiaru:",a:["ciśnienia","wilgotności","temperatury"],correct:0},
+{c:"Meteorologia",q:"Anemometr służy do pomiaru:",a:["temperatury wody","prędkości wiatru","ciśnienia"],correct:1},
+{c:"Meteorologia",q:"Higrometr służy do pomiaru:",a:["temperatury","wilgotności","prędkości wiatru"],correct:1},
+{c:"Meteorologia",q:"Ciśnienie 1013 hPa jest ciśnieniem panującym:",a:["w wyżu","ciśnienie normalne","żadna odpowiedź nie jest prawidłowa"],correct:1},
+{c:"Meteorologia",q:"Skala Beauforta określa siłę wiatru w zakresie:",a:["od 0°B do 9°B","od 0°B do 12°B","od 1°B do 12°B"],correct:1},
+{c:"Meteorologia",q:"Front ciepły występuje w:",a:["niżu","wyżu","nie jest związany z wyżem lub niżem"],correct:0},
+{c:"Meteorologia",q:"Front zimny występuje w:",a:["niżu","niżu i wyżu","nie jest związany z wyżem lub niżem"],correct:0},
+{c:"Meteorologia",q:"Bryza dzienna to wiatr wiejący:",a:["od wody w stronę lądu","od lądu w stronę wody","z zachodu na wschód"],correct:0},
+{c:"Meteorologia",q:"Bryza nocna to wiatr wiejący:",a:["od wody w stronę lądu","od lądu w stronę wody","równolegle do linii brzegu"],correct:1},
+{c:"Meteorologia",q:"Drobne zmarszczki na wodzie o wyglądzie łuski wywołuje wiatr o sile:",a:["0°B","1°B","2°B"],correct:1},
+{c:"Meteorologia",q:"Słaby wiatr powodujący drobne fale — prędkość wiatru 1,6 - 3,3 m/s — odpowiada sile wiatru:",a:["3°B","2°B","1°B"],correct:1},
+{c:"Meteorologia",q:"Łagodny wiatr poruszający liście, wywołujący małe fale — prędkość wiatru 3,4 - 5,4 m/s — odpowiada sile wiatru:",a:["3°B","2°B","1°B"],correct:0},
+{c:"Meteorologia",q:"Umiarkowany wiatr poruszający gałązkami, powodujący piankę, plusk fali — prędkość wiatru 5,5 - 7,9 m/s — odpowiada sile wiatru:",a:["3°B","4°B","5°B"],correct:1},
+{c:"Meteorologia",q:"Dość silny (świeży) wiatr poruszający większymi gałązkami powodujący gęste grzebienie — prędkość wiatru 8,0 - 10,7 m/s — odpowiada sile wiatru:",a:["3°B","5°B","6°B"],correct:1},
+{c:"Meteorologia",q:"Silny wiatr poruszający grubymi gałęziami, powodujący grzywacze — prędkość wiatru 10,8 - 13,8 m/s — odpowiada sile wiatru:",a:["6°B","5°B","4°B"],correct:0},
+{c:"Meteorologia",q:"Bardzo silny wiatr poruszający cieńszymi pniami drzew powodujący pasma piany — prędkość wiatru 13,9 - 17,1 m/s — odpowiada sile wiatru:",a:["7°B","6°B","8°B"],correct:0},
+{c:"Meteorologia",q:"Wiatr o sile 6°B to:",a:["Bardzo silny wiatr poruszający cieńszymi pniami drzew powodujący pasma piany — prędkość wiatru 13,9 - 17,1 m/s","Silny wiatr poruszający grubymi gałęziami powodujący grzywacze — prędkość wiatru 10,8 - 13,8 m/s","Dość silny (świeży) wiatr poruszający większymi gałązkami powodujący gęste grzebienie — prędkość wiatru 8,0 - 10,7 m/s"],correct:1},
+{c:"Meteorologia",q:"Wiatr o sile 5°B to:",a:["Bardzo silny wiatr poruszający cieńszymi pniami drzew powodujący pasma piany — prędkość wiatru 13,9 - 17,1 m/s","Dość silny (świeży) wiatr poruszający większymi gałązkami powodujący gęste grzebienie — prędkość wiatru 8,0 - 10,7 m/s","Umiarkowany wiatr poruszający gałązkami powodujący piankę, plusk fali — prędkość wiatru 5,5 - 7,9 m/s"],correct:1},
+{c:"Meteorologia",q:"Wiatr o sile 4°B to:",a:["Bardzo silny wiatr poruszający cieńszymi pniami drzew powodujący pasma piany — prędkość wiatru 13,9 - 17,1 m/s","Dość silny (świeży) wiatr poruszający większymi gałązkami powodujący gęste grzebienie — prędkość wiatru 8,0 - 10,7 m/s","Umiarkowany wiatr poruszający gałązkami powodujący piankę, plusk fali — prędkość wiatru 5,5 - 7,9 m/s"],correct:2},
+{c:"Meteorologia",q:"Wiatr o sile 3°B to:",a:["Drobne zmarszczki na wodzie, prędkość wiatru 0,3 - 1,5 m/s","Słaby wiatr powodujący drobne fale — prędkość wiatru 1,6 - 3,3 m/s","Łagodny wiatr poruszający liście, wywołujący drobne fale — prędkość wiatru 3,4 - 5,4 m/s"],correct:2},
+{c:"Meteorologia",q:"Wiatr o sile 2°B to:",a:["Drobne zmarszczki na wodzie, prędkość wiatru 0,3 - 1,5 m/s","Słaby wiatr powodujący drobne fale — prędkość wiatru 1,6 - 3,3 m/s","Łagodny wiatr poruszający liście, wywołujący drobne fale — prędkość wiatru 3,4 - 5,4 m/s"],correct:1},
+{c:"Meteorologia",q:"Wiatr o sile 1°B to:",a:["Drobne zmarszczki na wodzie przy unoszącym się prawie pionowo dymie — prędkość wiatru 0,3 - 1,5 m/s","Słaby wiatr odczuwany jako powiew powodujący drobne fale — prędkość wiatru 1,6 - 3,3 m/s","Umiarkowany wiatr poruszający gałązkami powodujący piankę, plusk fali — prędkość wiatru 5,5 - 7,9 m/s"],correct:0},
+{c:"Meteorologia",q:"Sztorm to wiatr o sile od:",a:["8°B","9°B","10°B"],correct:1},
+{c:"Meteorologia",q:"Określenie w komunikacie meteo „Ostrzeżenie przed silnym wiatrem” dotyczy wiatru o sile:",a:["5°B","6°B","8°B"],correct:1},
+{c:"Meteorologia",q:"Gdzie należy szukać komunikatów meteo pływając po polskich jeziorach:",a:["w radiu — najczęściej po wiadomościach, w Internecie, w telefonie komórkowym","na odbiorniku NAVTEX, w który powinien być wyposażony jacht","w miesięczniku „Żagle”"],correct:0},
+{c:"Meteorologia",q:"Kto jest odpowiedzialny na jachcie za bieżący odbiór komunikatów meteo:",a:["załogant posiadający radioodbiornik","prowadzący jacht — kierownik statku","bosman w marinie"],correct:1},
+{c:"Meteorologia",q:"Z jakich elementów składa się klasyczny komunikat meteo dla żeglarzy:",a:["sytuacja baryczna; prognoza na 12 godzin; prognoza na następne 12 godzin","sytuacja baryczna i ostrzeżenie o silnym wietrze lub sztormie; prognoza na 12 godzin; prognoza na następne 12","sytuacja baryczna; prognoza na 12 godzin; ostrzeżenia nawigacyjne"],correct:1},
+
+/* ===== PRZEPISY ===== */
+{c:"Przepisy",q:"Bez uprawnień można prowadzić jachty żaglowe:",a:["o długości kadłuba maksymalnie do 12 m","o długości kadłuba maksymalnie do 7,5 m","nie można prowadzić żadnego jachtu"],correct:1},
+{c:"Przepisy",q:"Jakie minimalne uprawnienia są wymagane do prowadzenia jachtu na wodach śródlądowych o długości kadłuba 12 m?",a:["nie są wymagane żadne","patent żeglarza jachtowego","patent sternika jachtowego"],correct:1},
+{c:"Przepisy",q:"Żeglarz jachtowy w wieku 14 lat może prowadzić jachty żaglowe:",a:["po wodach śródlądowych bez ograniczeń co do powierzchni ożaglowania","niezatapialne po wodach morskich, a w regatach i na treningu pod nadzorem oraz po wodach śródlądowych bez ograniczeń","wodach śródlądowych pod nadzorem oraz jachty o długości kadłuba do 12 m po wodach morskich, w dzień w strefie 2 mil morskich od brzegu pod nadzorem"],correct:1},
+{c:"Przepisy",q:"Czy żeglarz jachtowy może prowadzić jacht w porze nocnej?",a:["tylko jacht żaglowy wyposażony w silnik pomocniczy","jacht posiadający stosowne światła nawigacyjne tylko na wodach, na których żegluga w nocy jest dozwolona","nie może"],correct:1},
+{c:"Przepisy",q:"Czy pełnoletni żeglarz jachtowy może zabrać na rejs osobę nie posiadającą stopnia żeglarskiego?",a:["nie","tak, ale tylko osobę pełnoletnią","tak, niezależnie od wieku"],correct:2},
+{c:"Przepisy",q:'"Statek" w pojęciu przepisów żeglugowych na śródlądowych drogach wodnych to:',a:["każdy statek i prom z wyjątkiem urządzeń pływających nie posiadających własnego napędu","statek żeglugi śródlądowej, w tym mały statek lub prom, a także urządzenie pływające i statek morski","statek wprowadzany w ruch tylko przez mechaniczne urządzenie napędowe"],correct:1},
+{c:"Przepisy",q:'"Statek żaglowy" w pojęciu przepisów żeglugowych na śródlądowych drogach wodnych to:',a:["każdy statek uprawiający żeglugę za pomocą żagli lub silnika pomocniczego","każdy statek uprawiający żeglugę za pomocą żagli i równocześnie silnika pomocniczego","każdy statek uprawiający żeglugę wyłącznie za pomocą żagli"],correct:2},
+{c:"Przepisy",q:'"Statek o napędzie mechanicznym" w pojęciu przepisów żeglugowych na śródlądowych drogach wodnych to:',a:["każdy statek uprawiający żeglugę śródlądową","każdy statek wyposażony w silnik i płynący na żaglach","każdy statek wprowadzany w ruch przez maszynę"],correct:2},
+{c:"Przepisy",q:"Co oznacza sygnał: jeden długi dźwięk?",a:['"Uwaga"','"Wzywam pomocy"','"Człowiek za burtą"'],correct:0},
+{c:"Przepisy",q:"Co oznacza sygnał dźwiękowy składający się z jednego krótkiego, jednego długiego i dwóch krótkich dźwięków?",a:['"Wzywam pomocy"','"Nie mogę manewrować"','"Zatrzymajcie natychmiast swój statek"'],correct:1},
+{c:"Przepisy",q:"Co oznacza sygnał dźwiękowy składający się z serii podwójnych krótkich dźwięków?",a:['"Nie mogę manewrować"','"Człowiek za burtą"','"Moje maszyny pracują wstecz"'],correct:1},
+{c:"Przepisy",q:"Co oznaczają powtarzane długie dźwięki?",a:['"Człowiek za burtą"','"Wzywam pomocy"','"Niebezpieczeństwo zderzenia"'],correct:1},
+{c:"Przepisy",q:"Co oznacza powtarzana seria uderzeń w dzwon?",a:['"Wzywam pomocy"','"Stoję na mieliźnie"','"Stoję na kotwicy"'],correct:2},
+{c:"Przepisy",q:"Co oznacza jeden długi dźwięk, nadawany z przerwami nie dłuższymi niż jedna minuta, podczas ograniczonej widzialności?",a:['"Stoję na kotwicy"','"Pojedynczy statek w ruchu"','"Zestaw w ruchu"'],correct:1},
+{c:"Przepisy",q:"Co oznacza kula wisząca nad flagą?",a:["mam uszkodzony silnik","mam uszkodzony ster i nie mogę manewrować","sygnał wzywania pomocy"],correct:2},
+{c:"Przepisy",q:"Co oznacza zataczanie kręgów latarką?",a:["zwyczajowy gest pozdrowienia innych jachtów w nocy","sygnał wzywania pomocy","mam ciężko rannego na pokładzie"],correct:1},
+{c:"Przepisy",q:"Co oznaczają rakiety wyrzucające czerwone gwiazdy?",a:["sygnał zwrócenia uwagi innym jachtom","sygnał wzywania pomocy","uroczyste rozpoczęcie regat"],correct:1},
+{c:"Przepisy",q:"Co oznacza następujący sygnał świetlny: trzy krótkie, trzy długie, trzy krótkie błyski?",a:["sygnał wzywania pomocy","ostrzeżenie innych jachtów że zbliżają się mielizny","ostrzeżenie innych jachtów że istnieje niebezpieczeństwo zderzenia"],correct:0},
+{c:"Przepisy",q:"Co oznacza płomień na statku, wg przepisów żeglugowych?",a:["pożar na pokładzie","sygnał wzywania pomocy",'ćwiczenia "alarm pożarowy"'],correct:1},
+{c:"Przepisy",q:"Co oznacza rakieta spadochronowa paląca się czerwonym płomieniem?",a:["koniec regat","początek regat","sygnał wzywania pomocy"],correct:2},
+{c:"Przepisy",q:"Kiedy światła nawigacyjne statku powinny być zapalone?",a:["od świtu do zmierzchu oraz w warunkach ograniczonej widzialności","od godz. 20:00 do godz. 06:00 dnia następnego","od zachodu do wschodu słońca oraz w warunkach ograniczonej widzialności"],correct:2},
+{c:"Przepisy",q:"Podaj kolor i kąt świecenia światła masztowego?",a:["kolor biały, kąt 225°","kolor biały, kąt 135°","kolor żółty, kąt 135°"],correct:0},
+{c:"Przepisy",q:"Podaj kolor i kąt świecenia światła burtowego lewego?",a:["kolor czerwony; kąt 135°","kolor zielony; kąt 135°","kolor czerwony; kąt 112,5°"],correct:2},
+{c:"Przepisy",q:"Podaj kolor i kąt świecenia światła burtowego prawego?",a:["kolor zielony; kąt 135°","kolor czerwony; kąt 112,5°","kolor zielony; kąt 112,5°"],correct:2},
+{c:"Przepisy",q:"Określ jakie światła w nocy może pokazywać mały statek o napędzie mechanicznym o długości mniejszej niż 7m i prędkości do 10 km/h:",a:["dwa białe światła widoczne ze wszystkich stron","światła burtowe i rufowe","białe światło widoczne ze wszystkich stron np. latarka dająca światło 360°"],correct:2},
+{c:"Przepisy",q:"Określ jakie światła w nocy pokazuje mały statek żaglowy korzystający równocześnie z żagli i silnika:",a:["światło masztowe, światła burtowe i światło rufowe","światła burtowe, światło rufowe, oraz światła czerwone nad zielonym umieszczone na topie masztu","dodatkowe białe światło widoczne ze wszystkich stron"],correct:0},
+{c:"Przepisy",q:"Jaki znak oznacza jacht płynący pod żaglami i na silniku w porze dziennej?",a:["czarna kula","czarny stożek skierowany wierzchołkiem w dół","czarny romb"],correct:1},
+{c:"Przepisy",q:"Co oznacza zielona kula zawieszona na maszcie statku?",a:["statek przeznaczony do przewozu więcej niż 12 pasażerów","prom","statek straży granicznej"],correct:1},
+{c:"Przepisy",q:"Co oznacza czarna kula zawieszona na maszcie statku?",a:["statek żaglowy korzystający równocześnie z żagli i silnika","prom na uwięzi","statek na kotwicy"],correct:2},
+{c:"Przepisy",q:"Jak jest oznaczony w nocy jacht stojący na kotwicy?",a:["białe światło widoczne ze wszystkich stron","żółte światło widoczne ze wszystkich stron","czerwone światło widoczne ze wszystkich stron"],correct:0},
+{c:"Przepisy",q:"Co oznacza, widoczna ze wszystkich stron flaga czerwono-biała podniesiona na statku?",a:["zakaz przejścia — szlak żeglowny jest zamknięty","czasowy zakaz przejścia","zakaz wytwarzania fali"],correct:2},
+{c:"Przepisy",q:"Kiedy jacht żaglowy uważa się za statek o napędzie mechanicznym?",a:["gdy płynie korzystając z wioseł","gdy płynie korzystając równocześnie z żagli i silnika","gdy posiada silnik na stałe wbudowany"],correct:1},
+{c:"Przepisy",q:"Kto jest odpowiedzialny za bezpieczeństwo statku i załogi?",a:["kierownik statku","osoba z najwyższym stopniem żeglarskim","osoba sterująca jachtem"],correct:0},
+{c:"Przepisy",q:"Kto jest odpowiedzialny za przestrzeganie przepisów żeglugowych?",a:["kierownik statku","załoga","osoba sterująca jachtem"],correct:0},
+{c:"Przepisy",q:"Kogo należy powiadomić w przypadku zatonięcia jednostki na szlaku żeglownym?",a:["Urząd Gminy","Urząd Żeglugi Śródlądowej i Policję","Okręgowy Związek Żeglarski"],correct:1},
+{c:"Przepisy",q:"Kogo należy powiadomić o wypadku utonięcia na szlaku żeglownym?",a:["Urząd Żeglugi Śródlądowej i Policję","Urząd Gminy","Armatora i ubezpieczyciela"],correct:0},
+{c:"Przepisy",q:"Kogo należy zawiadomić w razie nadzwyczajnego zagrożenia środowiska w wyniku wypadku żeglugowego?",a:["Urząd Żeglugi Śródlądowej i Policję","Urząd Żeglugi Śródlądowej i Państwową Straż Pożarną","Urząd Gminy"],correct:1},
+{c:"Przepisy",q:"Kogo należy powiadomić o uszkodzeniu znaku żeglugowego?",a:["Urząd Żeglugi Śródlądowej lub Administrację drogi wodnej","Okręgowy Związek Żeglarski","Urząd Gminy na terenie której znajdują się wody z uszkodzonym znakiem"],correct:0},
+{c:"Przepisy",q:"Obowiązek rejestracji obejmuje jachty żaglowe:",a:["o długości kadłuba powyżej 10 m","o długości kadłuba powyżej 12 m","o powierzchni pokładu (długość x szerokość) większej niż 20 m²"],correct:1},
+{c:"Przepisy",q:"Etykieta jachtowa to:",a:["zbiór przepisów regulujących zachowanie się żeglarzy","ustalony i przyjęty sposób zachowania się żeglarzy","zasady ustalone przez kierownika statku obowiązujące na jachcie"],correct:1},
+{c:"Przepisy",q:"Gdzie jest podniesiona bandera na jachcie typu slup bermudzki:",a:["pod prawym salingiem","na flagsztoku na rufie jachtu","na achtersztagu"],correct:1},
+{c:"Przepisy",q:"Statek, który pokazuje z jednej strony czerwoną kulę i z drugiej dwa zielone podwójne stożki to:",a:["statek lub urządzenie zajęte pracą na wodzie — przepływać od strony zielonych stożków","prom przemieszczający się swobodnie — wytwarza wiry od strony zielonych stożków","statek spełniający miejsce postoju — cumować od strony zielonych stożków"],correct:0},
+{c:"Przepisy",q:"Jeśli na wodzie w pobliżu statku pokazującego czarną kulę znajduje się żółta pławka to należy:",a:["nie przepływać pomiędzy pławką a statkiem","zacumować się do pławki na krótki postój, jeśli z naprzeciwka płynie statek","przepłynąć między pławką a najbliższym niej statkiem"],correct:0},
+{c:"Przepisy",q:"Statek pokazujący z jednej strony flagę czerwono-białą i z drugiej strony flagę czerwoną to statek:",a:["zajęty wybieraniem sieci. Sieci są od strony gdzie jest flaga czerwono-biała","zajęty pracą lub statek na mieliźnie. Nie przepływamy od strony flagi czerwonej","prom przygotowujący się do odejścia od brzegu"],correct:1},
+{c:"Przepisy",q:"Utratę manewrowości małego statku można zasygnalizować:",a:["wciągnięciem na maszt czerwonego proporca","zataczaniem kręgów dowolnym widocznym przedmiotem","czerwoną flagą poruszającą się wahadłowo"],correct:2},
+{c:"Przepisy",q:"Oznakowanie złożone z dwóch czarnych kul, jedna nad drugą, widocznych ze wszystkich stron oznacza, że statek:",a:["jest zajęty połowem","przewozi materiały niebezpieczne","utracił manewrowość"],correct:2},
+{c:"Przepisy",q:"Jak można nadać sygnał wezwania pomocy:",a:["zataczając kręgi światłem dowolnego koloru","za pomocą latarki świecąc cyklicznie co 1 minutę trzy jednosekundowe błyski","oświetlając w nocy ciągłym świeceniem latarki żagle"],correct:0},
+{c:"Przepisy",q:"Sygnał składający się z serii bardzo krótkich dźwięków oznacza:",a:["wzywam pomocy","niebezpieczeństwo zderzenia","zatrzymaj natychmiast swój statek"],correct:1},
+{c:"Przepisy",q:"Określ jakie światła w nocy powinien pokazywać mały statek żaglowy w drodze:",a:["światło masztowe, światła burtowe świecące z jednej latarni i światło rufowe","światła burtowe świecące z jednej latarni i światło masztowe","światła burtowe świecące z jednej latarni i światło rufowe"],correct:2},
+{c:"Przepisy",q:"Jacht żaglowy poruszający się równocześnie za pomocą żagli i silnika uznawany jest za:",a:["statek o ograniczonej zdolności manewrowej","statek żaglowy","statek o napędzie mechanicznym"],correct:2},
+{c:"Przepisy",q:"Co oznacza powtarzane, powolne podnoszenie i opuszczanie obu ramion wyprostowanych w bok:",a:["sygnał wzywania pomocy","zatrzymajcie natychmiast swój statek","niebezpieczeństwo zderzenia"],correct:0},
+{c:"Przepisy",q:"Jeden krótki dźwięk nadany przez statek oznacza:",a:["zmieniam mój kurs w lewo","zmieniam mój kurs w prawo","uwaga, zbliżam się do zakrętu"],correct:1},
+{c:"Przepisy",q:"Dwa krótkie dźwięki nadane przez statek oznaczają:",a:["człowiek za burtą","zmieniam mój kurs w lewo","zmieniam mój kurs w prawo"],correct:1},
+{c:"Przepisy",q:"Trzy krótkie dźwięki nadane przez statek oznaczają:",a:["niebezpieczeństwo zderzenia","moje maszyny pracują wstecz","nie mogę manewrować"],correct:1},
+{c:"Przepisy",q:"Cztery krótkie dźwięki nadane przez statek oznaczają:",a:["moje maszyny pracują wstecz","nie mogę manewrować","sygnał wzywania pomocy"],correct:1},
+{c:"Przepisy",q:"Seria bardzo krótkich dźwięków nadawanych przez statek oznacza:",a:["niebezpieczeństwo zderzenia","zatrzymajcie natychmiast swój statek","nie mogę manewrować"],correct:0},
+{c:"Przepisy",q:"Statek pokazujący z jednej strony tablicę czerwoną z białym poziomym pasem i z drugiej strony tablicę zieloną z białym pasem pionowym to:",a:["statek Urzędu Żeglugi — płynąc w dół szlaku przepływać od strony zielonej tablicy, płynąc w górę przepływać od strony tablicy czerwonej","statek zajęty pracami — przepływać od strony tablicy zielonej","statek Urzędu Żeglugi"],correct:1},
+{c:"Przepisy",q:"Statek pokazujący żółty podwójny stożek to:",a:["statek o długości mniejszej niż 20 metrów uprawniony do przewozu więcej niż 12 pasażerów — ustępujemy mu","statek zajęty holowaniem","statek który utracił zdolność manewrową"],correct:0},
+{c:"Przepisy",q:"Określ, jaki statek pokazuje widoczne światło zielone (od strony obserwacji)?",a:["jacht motorowy, lewa burta","jacht żaglowy, prawa burta","jacht motorowy, prawa burta"],correct:1},
+{c:"Przepisy",q:"Określ, jaki statek pokazuje widoczne światło czerwone (od strony obserwacji, bez światła masztowego)?",a:["jacht żaglowy, lewa burta","jacht motorowy, lewa burta","jacht motorowy, prawa burta"],correct:0},
+{c:"Przepisy",q:"Jeżeli dwa jachty żaglowe płyną różnymi halsami i istnieje ryzyko zderzenia to z drogi powinien ustąpić:",a:["jacht, który ma drugi jacht ze swej prawej burty","jacht, który ma drugi jacht ze swej lewej burty","jacht płynący lewym halsem"],correct:2},
+{c:"Przepisy",q:"Jeżeli jacht żaglowy i jacht motorowy płyną kursami przecinającymi się i istnieje ryzyko zderzenia, to z drogi powinien ustąpić:",a:["jacht, który ma drugi jacht ze swej prawej burty","jacht, który ma drugi jacht ze swej lewej burty","jacht motorowy"],correct:2},
+{c:"Przepisy",q:"Jeżeli dwa jachty żaglowe płyną tym samym halsem i istnieje ryzyko zderzenia, to z drogi powinien ustąpić:",a:["jacht nawietrzny","jacht zawietrzny","jacht, który ma drugi jacht ze swej prawej burty"],correct:0},
+
+/* ===== LOCJA ===== */
+{c:"Locja",q:"Po wpłynięciu do śluzy należy:",a:["wysłać całą załogę na brzeg","rzucić kotwicę","zacumować się na biegowo"],correct:2},
+{c:"Locja",q:"Po wpłynięciu do śluzy należy:",a:["odpompować zęzę","przygotować się do chronienia burt (bosak, odbijacze)","wysłać całą załogę na brzeg"],correct:1},
+{c:"Locja",q:"Podczas śluzowania nie wolno:",a:["odpychać się od ściany śluzy za pomocą rąk lub nóg","zacumować się na biegowo","zacumować się do innego jachtu"],correct:0},
+{c:"Locja",q:"Podczas śluzowania nie wolno:",a:["chronić burt odpychając jacht od ściany śluzy za pomocą bosaka","odcumować się przed uzyskaniem zezwolenia na wyjście","cumować się na biegowo"],correct:1},
+{c:"Locja",q:"Znak (zielona prostokątna tablica z białym pionowym pasem) oznacza:",a:["lewa strona szlaku żeglownego","strefa ekologiczna","zezwolenie przejścia"],correct:2},
+{c:"Locja",q:"Znak (niebieska prostokątna tablica z symbolem jazu) oznacza:",a:["wąskie przejście okresowo zamykane z powodu sieci rybackich","odnoga głównego szlaku bez przejścia","jaz w bliskiej odległości"],correct:2},
+{c:"Locja",q:"Znak (kwadratowy biały z czarnym kółkiem w czerwonej obwódce) oznacza:",a:["nakaz zwiększenia uwagi","nakaz zatrzymania statku","nakaz nadania sygnału dźwiękowego"],correct:2},
+{c:"Locja",q:"Znak (żółta półkula nad poziomą kreską) oznacza:",a:["miejsce postoju statków z materiałami niebezpiecznymi","miejsce postoju statków z materiałami toksycznymi","akwen zamknięty dla żeglugi"],correct:2},
+{c:"Locja",q:"Znak (niebieska tablica z piorunem i liczbą 12) oznacza:",a:["miejsce, w którym można korzystać z energii elektrycznej","wskazanie kabla podwodnego leżącego na głębokości 12 m","wskazanie linii napowietrznej nad drogą wodną"],correct:2},
+{c:"Locja",q:"Znak (kwadrat z czarnymi trójkątami i liczbą 20) oznacza:",a:["ograniczenie szerokości kanału lub szlaku żeglownego do 20 m","zakaz ruchu statków o długości powyżej 20 m","zakaz ruchu statków o szerokości powyżej 20 m"],correct:0},
+{c:"Locja",q:"W miejscu oznaczonym znakiem (litera P przekreślona) można:",a:["stanąć na postoju przy brzegu na kotwicy","stanąć na postoju przy brzegu na cumach","żadna odpowiedź nie jest prawidłowa"],correct:2},
+{c:"Locja",q:"Znak (czarne i czarno-czerwone kule jedna nad drugą) oznacza:",a:["bezpieczną wodę","prawa strona szlaku żeglownego — płynąć blisko znaku","odosobnione niebezpieczeństwo"],correct:2},
+{c:"Locja",q:"Znak (niebieska tablica z białym ukośnym pasem) oznacza:",a:["koniec szlaku dla statków rozwijających duże prędkości","koniec obowiązywania zakazów, nakazów i ograniczeń","koniec zezwolenia na ruch statków wiosłowych, żaglowych, rozwijających duże prędkości lub ciągnących narciarza"],correct:1},
+{c:"Locja",q:"Znak (biały kwadrat z pionowym czarnym pasem w czerwonej obwódce) oznacza:",a:["nakaz zatrzymania statku w warunkach określonych przepisami","nakaz płynięcia prosto","nakaz zachowania szczególnej ostrożności"],correct:2},
+{c:"Locja",q:"Znak (niebieska tablica z białym symbolem łodzi i pasem) oznacza:",a:["miejsce postoju statków regularnej żeglugi","w pobliżu znajduje się pochylnia","prom na uwięzi"],correct:2},
+{c:"Locja",q:"Znak (biały kwadrat z poziomym czarnym pasem w czerwonej obwódce) oznacza:",a:["nakaz zwiększenia uwagi","nakaz nadania sygnału dźwiękowego","nakaz zatrzymania statku"],correct:2},
+{c:"Locja",q:"Znak (niebieska tablica z białą liczbą 60) oznacza:",a:["zezwolenie na postój dla jednostek o długości do 60 m","zezwolenie na postój nie dłuższy niż 60 minut","zezwolenie na postój na akwenie o szerokości 60 m od znaku"],correct:2},
+{c:"Locja",q:"W miejscu oznaczonym znakiem (z liczbą 40 i strzałką) należy:",a:["zatrzymać się na postój w odległości minimum 40m od znaku we wskazanym kierunku","przepływać w odległości mniejszej od 40m od brzegu","przepływać w odległości większej od 40m od brzegu"],correct:2},
+{c:"Locja",q:"Znak (kwadrat z liczbą 12 w czerwonej obwódce) oznacza:",a:["nakaz nieprzekraczania prędkości 12 km/h","nakaz ograniczenia długości zestawów holowanych do 12 m","nakaz nieprzekraczania prędkości 12 węzłów"],correct:0},
+{c:"Locja",q:"Locja to dział wiedzy zajmujący się:",a:["opisem statków w ruchu","opisem i oznakowaniem dróg wodnych","sygnalizacją statków w ruchu"],correct:1},
+{c:"Locja",q:"Płynąc po rzece należy unikać miejsc, w których:",a:["powstają wiry i fala","jest gładka powierzchnia wody","oznaczonych boją w kształcie kuli w biało-czerwone pionowe pasy"],correct:0},
+{c:"Locja",q:"Przeszkodę pod wodą na rzece można poznać po:",a:["gładkiej powierzchni wody","powstającej fali i wirach","boi w kształcie kuli w biało-czerwone pionowe pasy"],correct:1},
+{c:"Locja",q:"Bezpieczny szlak (wodę) na rzece można poznać po:",a:["powstających wirach","gładkiej powierzchni wody","pomarszczonej jaśniejszej wodzie"],correct:1},
+{c:"Locja",q:"Bezpieczną wodę na rzece można poznać po:",a:["burzliwym przepływie wody na powierzchni wody","boi w czarno-czerwone poziome pasy z dwoma czarnymi kulami jako znak szczytowy","boi w biało-czerwone pionowe pasy z czerwoną kulą jako znak szczytowy"],correct:2},
+{c:"Locja",q:"Znak (przekreślona śruba napędowa) oznacza:",a:["zakaz włączania silnika spalinowego","zakaz ruchu statków o napędzie mechanicznym","zakaz używania silnika elektrycznego"],correct:1},
+{c:"Locja",q:"Znak (przekreślony żaglowiec) oznacza zakaz:",a:["pływania ketem","urządzania regat żeglarskich","ruchu statków żaglowych"],correct:2},
+{c:"Locja",q:"Znak (przekreślona fala) oznacza:",a:["zakaz wpływania podczas wysokiej fali","nakaz zwiększenia uwagi — miejsce występowania wysokiej fali","zakaz wytwarzania wysokiej fali"],correct:2},
+{c:"Locja",q:"Znak (dwie strzałki w przeciwnych kierunkach przekreślone) oznacza zakaz:",a:["mijania","wyprzedzania","mijania i wyprzedzania"],correct:2},
+{c:"Locja",q:"Znak (dwa poziome czerwone pasy z białym między nimi) oznacza:",a:["wyjście z jeziora lub szerokiej drogi wodnej z prawej strony od znaku","zakaz przejścia","wyjście z jeziora lub szerokiej drogi wodnej z lewej strony od znaku"],correct:1},
+{c:"Locja",q:"Znak (przekreślony windsurfer) oznacza zakaz:",a:["pływania na desce z żaglem i uprawiania narciarstwa wodnego","pływania na desce z żaglem i holowania statków powietrznych za statkami","pływania na desce z żaglem"],correct:2},
+{c:"Locja",q:"Znak (przekreślony narciarz wodny) oznacza zakaz uprawiania:",a:["sportu i rekreacji","narciarstwa wodnego i holowania statków powietrznych za statkami","narciarstwa wodnego i ruchu skuterów wodnych"],correct:1},
+{c:"Locja",q:"Znak (przekreślony poler cumowniczy) oznacza zakaz:",a:["cumowania do brzegu lub kotwiczenia","cumowania do brzegu","cumowania do polerów"],correct:1},
+{c:"Locja",q:"Znak (przekreślona kotwica) oznacza zakaz:",a:["kotwiczenia i cumowania","używania ciężkich kotwic","kotwiczenia, wleczenia kotwicy, łańcucha, liny"],correct:2},
+{c:"Locja",q:"Znak (dwie strzałki w tym samym kierunku, jedna przekreślona) oznacza:",a:["nakaz zachowania odległości od statku płynącego z przodu","zakaz mijania i wyprzedzania","zakaz wyprzedzania"],correct:2},
+{c:"Locja",q:"Znak (strzałka w górę i kreskowana strzałka w dół) oznacza:",a:["w wąskim przejściu mamy pierwszeństwo względem statków płynących w przeciwną stronę","nakaz trzymania się strony szlaku znajdującej się z lewej burty","na kanale obowiązuje ruch lewostronny"],correct:1},
+{c:"Locja",q:'Znak (niebieska tablica z napisem "SPORT") oznacza:',a:["akwen przeznaczony na imprezy sportowe i rekreacyjne","ośrodek sportowy","zezwolenie na ruch żeglugowy statków sportowych i rekreacyjnych"],correct:2},
+{c:"Locja",q:"Znak (niebieska tablica z białą kotwicą) oznacza:",a:["wskazanie miejsca postoju promu","wskazanie miejsca postoju żeglugi pasażerskiej","zezwolenie na postój na kotwicy i wleczenie kotwicy, łańcucha lub liny"],correct:2},
+{c:"Locja",q:"Znak (niebieska tablica z napisem VHF i numerem) wskazuje na kanał radiotelefoniczny:",a:["na którym należy dokonywać nasłuchu","na którym można wzywać pomocy","na którym można uzyskać informacje nawigacyjne"],correct:2},
+{c:"Locja",q:"Znak (niebieska tablica z symbolem łodzi na pochylni) oznacza:",a:["przeszkoda wodna w bliskiej odległości","konieczność przeprawy lądowej","zezwolenie na wodowanie i wciąganie statków na brzeg"],correct:2},
+{c:"Locja",q:"Znak (niebieska tablica z symbolem łodzi/promu) oznacza:",a:["miejsce postoju holowników","miejsce postoju żeglugi pasażerskiej","prom przemieszczający się swobodnie"],correct:2},
+{c:"Locja",q:"Jacht mijający prawą burtą czerwoną pławę walcową na rzece:",a:["nie można ustalić kierunku płynięcia jachtu","powinien natychmiast zatrzymać się","płynie w dół szlaku"],correct:2},
+{c:"Locja",q:"Typowe zakole na rzece nieuregulowanej charakteryzuje się:",a:["występowaniem głębokiej wody w miejscu oznaczonym literą A (zewnętrzny brzeg zakola)","występowaniem płycizny w miejscu oznaczonym literą A","wypłyceniem w miejscach oznaczonych literami A i B"],correct:0},
+{c:"Locja",q:"Przepływając jachtem pod mostem, pomiędzy filarami wystającymi z wody napotkamy:",a:["zmniejszenie szybkości prądu rzeki","ustabilizowanie kierunku prądu rzeki","przyspieszenie prądu i wiry"],correct:2},
+{c:"Locja",q:"Nabrzeże oznakowane znakiem (niebieska tablica z trzema białymi trójkątami) jest:",a:["miejscem postoju dla jachtów o długości powyżej 12 metrów","miejscem postoju burta w burtę dla trzech jachtów","miejscem postoju dla statków z materiałami niebezpiecznymi"],correct:2},
+{c:"Locja",q:"Zapalone światło stałe czerwone i zielone na wodach śródlądowych lub czerwone i białe — na wodach morskich umieszczone przed mostem lub śluzą oznaczają:",a:["nakaz wyłączenia silników podczas oczekiwania na przejście","zezwolenie na wpłynięcie do komory śluzy lub pod mostem","zakaz przepływania — przygotować się do przepływania"],correct:2},
+{c:"Locja",q:"Znak (dwa żółte światła pionowo) oznacza:",a:["wyjście z jeziora lub szerokiej drogi wodnej z lewej strony od znaku","wyjście z jeziora lub szerokiej drogi wodnej z prawej strony od znaku","zezwolenie przejścia w jednym kierunku"],correct:2},
+{c:"Locja",q:"Znak (żółty kwadrat ustawiony na rogu) oznacza:",a:["zezwolenie przejścia w obydwu kierunkach","akwen zamknięty dla żeglugi","zezwolenie przejścia w jednym kierunku"],correct:0},
+{c:"Locja",q:"Znak (dwa żółte kwadraty na rogu jeden nad drugim) oznacza:",a:["zezwolenie przejścia w obydwu kierunkach","nakaz zwiększenia uwagi przed skrzyżowaniem z drogą główną","zezwolenie przejścia w jednym kierunku"],correct:2},
+{c:"Locja",q:"Znak (jedno żółte światło) oznacza:",a:["nakaz zwiększenia uwagi przed skrzyżowaniem z drogą główną","wyjście z jeziora lub szerokiej drogi wodnej z prawej strony od znaku","zezwolenie przejścia w obydwu kierunkach"],correct:2},
+{c:"Locja",q:"Przykosa to mielizna, którą można poznać po:",a:["wirach przy wewnętrznej stronie zakola","porastającej roślinności na środku rzeki","marszczeniu wody na kancie"],correct:2},
+
+/* ===== TEORIA ŻEGLOWANIA ===== */
+{c:"Teoria żeglowania",q:"Wiatr wskazywany przez wimpel lub icek na jachcie podczas żeglugi to wiatr:",a:["pozorny","własny","rzeczywisty"],correct:0},
+{c:"Teoria żeglowania",q:"Wiatr wskazywany przez wimpel lub icek na jachcie stojącym w porcie to wiatr:",a:["pozorny","własny","rzeczywisty"],correct:2},
+{c:"Teoria żeglowania",q:"Wiatr wskazywany przez flagę na brzegu to wiatr:",a:["pozorny","własny","rzeczywisty"],correct:2},
+{c:"Teoria żeglowania",q:"Wiatr własny to:",a:["wiatr wynikający z dyszowego działania foka","wiatr pokazywany przez wimpel na jachcie podczas żeglugi","wiatr wynikający z ruchu jachtu"],correct:2},
+{c:"Teoria żeglowania",q:"Wiatr pozorny to:",a:["wiatr pokazywany przez wimpel na jachcie podczas żeglugi","wiatr pokazywany przez flagę na brzegu","wiatr wynikający z chwilowego zwiększenia siły wiatru (szkwał)"],correct:0},
+{c:"Teoria żeglowania",q:"W bezwietrzną pogodę jacht płynie na silniku. Na jego osprzęt działa wiatr:",a:["pozorny","własny","rzeczywisty"],correct:1},
+{c:"Teoria żeglowania",q:"W przypadku szkwału (przy chwilowym wzroście prędkości wiatru) wiatr pozorny:",a:["zmieni kierunek na bardziej ostry","zmieni kierunek na bardziej pełny","nie zmieni kierunku, tylko zwiększy się jego siła"],correct:1},
+{c:"Teoria żeglowania",q:"Po przejściu szkwału (zmniejszeniu prędkości wiatru) wiatr pozorny:",a:["zmieni kierunek na bardziej ostry","zmieni kierunek na bardziej pełny","nie zmieni kierunku, tylko zwiększy się jego siła"],correct:0},
+{c:"Teoria żeglowania",q:"Jeżeli płyniemy na żaglach i uruchomimy pędnik, to wiatr pozorny:",a:["zmieni kierunek na bardziej ostry","zmieni kierunek na bardziej pełny","nie zmieni kierunku, tylko zwiększy się jego siła"],correct:0},
+{c:"Teoria żeglowania",q:"Jeżeli płyniemy na żaglach i silniku, to po wyłączeniu silnika wiatr pozorny:",a:["zmieni kierunek na bardziej ostry","zmieni kierunek na bardziej pełny","nie zmieni kierunku, tylko zwiększy się jego siła"],correct:1},
+{c:"Teoria żeglowania",q:"Wzrost siły wiatru rzeczywistego spowoduje odczuwanie wiatru pozornego na jachcie płynącym pod żaglami jako:",a:["bardziej pełnego i silniejszego","bardziej ostrego i silniejszego","bardziej pełnego i słabszego"],correct:0},
+{c:"Teoria żeglowania",q:"Jacht płynący prawym halsem główny żagiel ma na burcie:",a:["nawietrznej","lewej","prawej"],correct:1},
+{c:"Teoria żeglowania",q:"Jacht płynący lewym halsem główny żagiel ma na burcie:",a:["nawietrznej","lewej","prawej"],correct:2},
+{c:"Teoria żeglowania",q:"Jacht płynący z grotżaglem na prawej burcie, a genuą na lewej burcie płynie halsem:",a:["nie można określić halsu (przyjmujemy, że prawym)","prawym","lewym"],correct:2},
+{c:"Teoria żeglowania",q:"Określenie nazwy halsu (prawy — lewy) odpowiada określeniu:",a:["burty, na której znajduje się główny żagiel (zazwyczaj grotżagiel)","burty, na której znajduje się największy żagiel (zazwyczaj grotżagiel)","burty, na którą wieje wiatr (nawietrznej)"],correct:2},
+{c:"Teoria żeglowania",q:"Jacht płynący bez grotżagla, z fokiem na prawej burcie płynie halsem:",a:["nie można określić halsu (przyjmujemy, że prawym)","nie można określić halsu (przyjmujemy, że lewym)","lewym"],correct:2},
+{c:"Teoria żeglowania",q:"Zwrot przez sztag polega na przejściu linii wiatru:",a:["dziobem od baksztagu jednego halsu do baksztagu przeciwnego","rufą od baksztagu jednego halsu do baksztagu przeciwnego","dziobem od bajdewindu jednego halsu do bajdewindu halsu przeciwnego"],correct:2},
+{c:"Teoria żeglowania",q:"Zwrot przez rufę polega na przejściu linii wiatru:",a:["dziobem od baksztagu jednego halsu do baksztagu przeciwnego","rufą od bajdewindu jednego halsu do bajdewindu halsu przeciwnego","rufą od baksztagu jednego halsu do baksztagu przeciwnego"],correct:2},
+{c:"Teoria żeglowania",q:"Jacht mający wiatr od dziobu pod kątem ok. 45° płynie:",a:["fordewindem","baksztagiem","bajdewindem"],correct:2},
+{c:"Teoria żeglowania",q:"Jacht mający wiatr od rufy pod kątem ok. 45° płynie:",a:["fordewindem","półwiatrem","baksztagiem"],correct:2},
+{c:"Teoria żeglowania",q:"Jacht mający wiatr od dziobu pod kątem ok. 90° płynie:",a:["fordewindem","półwiatrem","baksztagiem"],correct:1},
+{c:"Teoria żeglowania",q:"Jacht mający wiatr od rufy płynie:",a:["fordewindem","półwiatrem","baksztagiem"],correct:0},
+{c:"Teoria żeglowania",q:"Przejście od bajdewindu jednego halsu do półwiatru tego samego halsu to:",a:["ostrzenie","odpadanie","zwrot przez rufę"],correct:1},
+{c:"Teoria żeglowania",q:"Przejście od fordewindu jednego halsu do baksztagu tego samego halsu to:",a:["ostrzenie","odpadanie","zwrot przez rufę"],correct:0},
+{c:"Teoria żeglowania",q:"Siła wyporu jachtu zależy od:",a:["kursu względem wiatru","kształtu kadłuba","ciężaru jachtu"],correct:2},
+{c:"Teoria żeglowania",q:"Aby zmniejszyć dryf w kursie półwiatr należy:",a:["lekko przebrać grotżagiel","lekko przebrać foka","opuścić maksymalnie miecz i płetwę sterową"],correct:2},
+{c:"Teoria żeglowania",q:"Siła aerodynamiczna to:",a:["siła, która powstaje na żaglach na wskutek działania wiatru","opór, jaki stawia wiatr kadłubowi płynącego jachtu","siła, która porusza wimpel"],correct:0},
+{c:"Teoria żeglowania",q:"Siła hydrodynamiczna jest odpowiedzią zanurzonej części kadłuba jachtu żaglowego na:",a:["przechylanie się jachtu","opuszczenie miecza i płetwy sterowej","działanie siły aerodynamicznej"],correct:2},
+{c:"Teoria żeglowania",q:"Siła ciągu działająca na żagle zwiększa się w przypadku:",a:["zwiększenia kąta natarcia wiatru na żagiel do 45°","zmniejszenia przechyłu przez balastowanie jachtu","wyluzowania żagli do łopotu"],correct:1},
+{c:"Teoria żeglowania",q:"Podniesienie płetwy sterowej o 45° spowoduje:",a:["polepszenie sterowności","pogorszenie sterowności","zwiększenie przechyłu"],correct:1},
+{c:"Teoria żeglowania",q:"Podniesienie miecza obrotowego do połowy spowoduje:",a:["nawietrzność jachtu","zawietrzność jachtu","zwiększenie przechyłu"],correct:1},
+{c:"Teoria żeglowania",q:"Przesunięcie załogi na dziób spowoduje:",a:["ostrzenie jachtu","odpadanie jachtu","nie wpłynie na żaden z w/w parametrów ruchu jachtu"],correct:1},
+{c:"Teoria żeglowania",q:"Przesunięcie załogi na rufę spowoduje:",a:["zawietrzność jachtu","nawietrzność jachtu","zwiększenie przechyłu"],correct:1},
+{c:"Teoria żeglowania",q:"Środek bocznego oporu przesunie się do przodu w przypadku:",a:["przesunięcia załogi na rufę","podniesienia miecza do połowy","przesunięcia załogi na dziób"],correct:1},
+{c:"Teoria żeglowania",q:"Zmniejszenie powierzchni grota na slupie zrównoważonym żaglowo spowoduje:",a:["nawietrzność jachtu","zawietrzność jachtu","zwiększenie przechyłu"],correct:1},
+{c:"Teoria żeglowania",q:"Wyluzowanie grota na slupie zrównoważonym żaglowo spowoduje:",a:["nawietrzność jachtu","zawietrzność jachtu","zwiększenie przechyłu"],correct:1},
+{c:"Teoria żeglowania",q:"Wybranie grota na slupie zrównoważonym żaglowo spowoduje:",a:["nawietrzność jachtu","zawietrzność jachtu","zmniejszenie przechyłu"],correct:0},
+{c:"Teoria żeglowania",q:"Wyluzowanie foka na slupie zrównoważonym żaglowo spowoduje:",a:["nawietrzność jachtu","zawietrzność jachtu","zwiększenie przechyłu"],correct:0},
+{c:"Teoria żeglowania",q:"Wybranie foka na slupie zrównoważonym żaglowo spowoduje:",a:["nawietrzność jachtu","zawietrzność jachtu","zmniejszenie przechyłu"],correct:1},
+{c:"Teoria żeglowania",q:"Zmniejszenie powierzchni foka lub jego zrzucenie na slupie zrównoważonym żaglowo spowoduje:",a:["nawietrzność jachtu","zawietrzność jachtu","zwiększenie przechyłu"],correct:0},
+{c:"Teoria żeglowania",q:"Optymalny kąt natarcia wiatru na żagiel przy kursie bajdewind to:",a:["10 - 20°","45°","90°"],correct:0},
+{c:"Teoria żeglowania",q:"Jeżeli na kursie ostrym na grotżaglu przy maszcie powstaje fałda, to można ją zlikwidować poprzez:",a:["odpadanie","wybieranie foka","ostrzenie"],correct:0},
+{c:"Teoria żeglowania",q:"Jeżeli na grotżaglu przy maszcie powstaje fałda, to można ją zlikwidować poprzez:",a:["luzowanie foka","wybieranie foka","luzowanie grota"],correct:1},
+{c:"Teoria żeglowania",q:"Przebranie żagli powoduje:",a:["zmniejszenie dryfu jachtu","zmniejszenie przechyłu jachtu","zmniejszenie prędkości jachtu"],correct:2},
+{c:"Teoria żeglowania",q:"Optymalny kąt ustawienia steru, przy którym otrzymamy największy moment skręcający jachtu to:",a:["5 - 10°","30 - 45°","60 - 80°"],correct:1},
+{c:"Teoria żeglowania",q:"Największą siłą działającą na ster przy wyłożeniu go na burtę jest:",a:["siła skręcająca","siła hamująca","siła hamująca i skręcająca się równoważą"],correct:1},
+{c:"Teoria żeglowania",q:"Jachty mieczowe wywracają się po przechyleniu się około:",a:["30 - 40°","40 - 50°","50 - 80°"],correct:2},
+{c:"Teoria żeglowania",q:"Duża ilość wody w zęzie powoduje:",a:["zwiększenie stateczności jachtu i zmniejszenie siły wyporu","zmniejszenie stateczności jachtu i wzrost siły wyporu","nie wpływa na stateczność jachtu"],correct:1},
+{c:"Teoria żeglowania",q:"Początkowe przechylanie się jachtu balastowego powoduje:",a:["wzrost siły aerodynamicznej na żaglu","wzrost siły hydrodynamicznej","wzrost momentu prostującego"],correct:2},
+{c:"Teoria żeglowania",q:"Przechył jachtu mieczowego płynącego bajdewindem zmniejszy się po:",a:["wyciągnięciu miecza","podebraniu żagli","odpadnięciu do półwiatru bez zmiany położenia żagli"],correct:0},
+{c:"Teoria żeglowania",q:"Przechył jachtu płynącego półwiatrem zwiększy się po:",a:["podebraniu żagli","przemieszczeniu załogi na dziób","wyostrzeniu bez zmiany położenia żagli"],correct:2},
+{c:"Teoria żeglowania",q:"W przypadku zerwania achtersztagu płynąc baksztagiem:",a:["odpadamy do fordewindu","ostrzymy do bajdewindu","wykonujemy zwrot przez rufę"],correct:1},
+{c:"Teoria żeglowania",q:"W przypadku zerwania sztagu płynąc bajdewindem:",a:["wykonujemy zwrot przez sztag","odpadamy do baksztagu","zmieniamy hals na przeciwny"],correct:1},
+{c:"Teoria żeglowania",q:"W przypadku zerwania wanty nawietrznej:",a:["uruchamiamy silnik","wykonujemy natychmiast zwrot","natychmiast zrzucamy grota pozostawiając foka"],correct:1},
+{c:"Teoria żeglowania",q:"Luzując linę kotwiczną w czasie rzucania kotwicy:",a:["trzymamy linę bezpośrednio w dłoniach","trzymamy linę przeciągniętą wpierw przez kluzę i owiniętą na knadze","trzymamy linę przeciągniętą przez kluzę"],correct:1},
+{c:"Teoria żeglowania",q:"Po wejściu na mieliznę, znajdującą się po naszej zawietrznej, przy silnym wietrze, pierwszymi czynnościami powinny być:",a:["zrzucenie żagli i rzucenie kotwicy","podniesienie miecza i przechylenie jachtu","wzywanie pomocy i ewakuacja załogi"],correct:0},
+
+/* ===== BUDOWA JACHTU ===== */
+{c:"Budowa jachtu",q:"Pawęż to:",a:["rodzaj zakończenia rufy","sposób mocowania pięty masztu","stolik w kabinie jachtu"],correct:0},
+{c:"Budowa jachtu",q:"Jaskółka to:",a:["listwa na pokładzie rufowym w osi jachtu nad achterpikiem (odpowiednik rybki na dziobie)","listwa na topie masztu odciągająca achtersztag","otwarty schowek pod półpokładem"],correct:2},
+{c:"Budowa jachtu",q:"Bakista to:",a:["rodzaj stałego zbiornika na paliwo","zamykany schowek do przechowywania różnych rzeczy","najniżej położone miejsce na jachcie"],correct:1},
+{c:"Budowa jachtu",q:"Kokpit to:",a:["miejsce pracy kuka (kuchnia na jachcie)","miejsce na pokładzie, w którym przebywa załoga","miejsce pod pokładem w środkowej części jachtu"],correct:1},
+{c:"Budowa jachtu",q:"Kambuz to:",a:["schowek na sztormiaki","schowek na żywność","miejsce pracy kuka (kuchnia na jachcie)"],correct:2},
+{c:"Budowa jachtu",q:"Kingston to:",a:["miejsce odpoczynku załogi po posiłku","kuchnia na jachcie","ubikacja na jachcie"],correct:2},
+{c:"Budowa jachtu",q:"Piesek to:",a:["rodzaj kipy","rodzaj obciążenia kotwicy","rodzaj knagi zaczepowej"],correct:2},
+{c:"Budowa jachtu",q:"Kluza to:",a:["okucie do obkładania lin","okucie tworzące otwór przez które przechodzi lina kotwiczna lub cuma","otwór w pokładzie lub burcie służący do odprowadzania wody deszczowej oraz bryzgów wody podczas żeglugi"],correct:1},
+{c:"Budowa jachtu",q:"Kipa to:",a:["okucie służące do prowadzenia szotów","okucie przytrzymujące kotwicę na pokładzie","otwór w pokładzie lub burcie służący do odprowadzania wody deszczowej oraz bryzgów wody podczas żeglugi"],correct:0},
+{c:"Budowa jachtu",q:"Kausza to:",a:["okucie służące do prowadzenia szotów","okucie wprawiane w oko liny, zapobiegające jej przecieraniu","otwór w pokładzie lub burcie służący do odprowadzania wody deszczowej oraz bryzgów wody podczas żeglugi"],correct:1},
+{c:"Budowa jachtu",q:"Szekla służy do:",a:["mocowania foka do sztagu","łączenia elementów osprzętu, olinowania i innych elementów kadłuba ze sobą","prowadzenia liny kotwicznej lub cumy pod odpowiednim kątem"],correct:1},
+{c:"Budowa jachtu",q:"Stępka to:",a:["przestrzeń pod pokładem w części rufowej","najniżej położona część jachtu, w której zbiera się woda","żadna odpowiedź nie jest prawidłowa"],correct:1},
+{c:"Budowa jachtu",q:"Koja to:",a:["okucie do mocowania silnika","ubikacja na jachcie","żadna odpowiedź nie jest prawidłowa"],correct:2},
+{c:"Budowa jachtu",q:"Końce bomu nazywają się:",a:["pik i nok","nok i pięta","pięta i top"],correct:1},
+{c:"Budowa jachtu",q:"Końce masztu nazywają się:",a:["nok i pięta","pięta i top","pik i top"],correct:1},
+{c:"Budowa jachtu",q:"Stenga to:",a:["drzewce, na którym wieszana jest bandera w porcie","górna część masztu powyżej salingu","rozpórka w połowie masztu"],correct:1},
+{c:"Budowa jachtu",q:"Saling to:",a:["górna część masztu","pozioma rozpórka na maszcie zwiększająca kąt pomiędzy wantami w celu lepszego usztywnienia masztu","okucie na topie masztu"],correct:1},
+{c:"Budowa jachtu",q:"Rozpórki zwiększające kąt pomiędzy wantami a masztem to:",a:["stengi","salingi","reje"],correct:1},
+{c:"Budowa jachtu",q:"Pięta masztu może być mocowana w:",a:["kardanie","opętniku","gnieździe"],correct:2},
+{c:"Budowa jachtu",q:"Urządzenie do zwijania foka na sztagu to:",a:["brytownica","marszpikiel","rolfok"],correct:2},
+{c:"Budowa jachtu",q:"Pasy płótna, z którego uszyty jest żagiel to:",a:["bryty","liki","banty"],correct:0},
+{c:"Budowa jachtu",q:"Wzmocnione pasy płótna na żaglu z remizkami i refsejzingami to:",a:["bryty","refliki","refbanty"],correct:2},
+{c:"Budowa jachtu",q:"Bryty to:",a:["pasy płótna, z którego uszyty jest żagiel","brzegi żagla","wzmocnienia w rogach żagla"],correct:0},
+{c:"Budowa jachtu",q:"Liki to:",a:["pasy płótna wzmacniające żagiel z remizkami i refsejzingami","pasy płótna, z którego uszyty jest żagiel","brzegi żagla"],correct:2},
+{c:"Budowa jachtu",q:"Do czego służy sztagownik:",a:["do mocowania sztagu","do mocowania masztu","do mocowania bomu"],correct:0},
+{c:"Budowa jachtu",q:"Fok może być przymocowany do sztagu za pomocą:",a:["likliny, raks lub karabińczyków","segarsów lub szpigatów","karabińczyków lub remizek"],correct:0},
+{c:"Budowa jachtu",q:"Grot może być przymocowany do masztu za pomocą:",a:["raks, likliny lub karabińczyków","likliny lub pełzaczy","koralików"],correct:1},
+{c:"Budowa jachtu",q:"Refpatent to:",a:["lina umożliwiająca refowanie foka","urządzenie umożliwiające refowanie grota znajdujące się w bomie","urządzenie umożliwiające założenie szotów do bomu po zarefowaniu grota"],correct:1},
+{c:"Budowa jachtu",q:"Genua to:",a:["rodzaj żagla przedniego, większego od foka","rodzaj foka sztormowego","rzadko spotykany rodzaj ożaglowania podobny do ożaglowania rozprzowego"],correct:0},
+{c:"Budowa jachtu",q:"Szkentla to lina występująca w rogu:",a:["szotowym","pikowym","fałowym"],correct:0},
+{c:"Budowa jachtu",q:"Kontrafał płetwy sterowej to:",a:["lina do podnoszenia żagla","lina do opuszczania płetwy sterowej","lina do podnoszenia flagi"],correct:1},
+{c:"Budowa jachtu",q:"Lazy jack to:",a:["nitki na żaglu pokazujące przepływ wiatru","żadna odpowiedź nie jest prawidłowa","pokrowiec na żagiel główny z linkami montowany na bomie"],correct:2},
+{c:"Budowa jachtu",q:"Topenanta to:",a:["listwa na topie masztu odciągająca achtersztag","lina podtrzymująca maszt, biegnąca od topu stengi do topu kolumny","lina podtrzymująca nok bomu przy ożaglowaniu trójkątnym (bermudzkim)"],correct:2},
+{c:"Budowa jachtu",q:"Szpring dziobowy to:",a:["amortyzator sprężynowy na cumie","sposób mocowania liny biegnącej od dziobu jachtu do tyłu na nabrzeże, służący do cumowania gdy jacht jest zacumowany rufą do pomostu","żadna odpowiedź nie jest prawidłowa"],correct:1},
+{c:"Budowa jachtu",q:"Wanta kolumnowa to:",a:["lina podtrzymująca maszt w płaszczyźnie prostopadłej do osi jachtu, biegnąca od burty do kolumny masztu","lina podtrzymująca maszt w płaszczyźnie prostopadłej do osi jachtu, biegnąca od topu kolumny masztu do topu masztu","lina podtrzymująca maszt w osi jachtu, biegnąca od dziobu do kolumny masztu"],correct:0},
+{c:"Budowa jachtu",q:"Sztag to:",a:["lina podtrzymująca maszt w płaszczyźnie prostopadłej do osi jachtu, biegnąca od burty do kolumny masztu","lina podtrzymująca maszt w płaszczyźnie prostopadłej do osi jachtu, biegnąca od topu kolumny masztu do topu masztu","lina podtrzymująca maszt w osi jachtu, biegnąca od dziobu do górnej części masztu"],correct:2},
+{c:"Budowa jachtu",q:"Fał to:",a:["listwa na dziobie chroniąca przed wlewaniem się wody do kokpitu — inaczej falochron","lina do podnoszenia żagli, drzewc lub osprzętu","lina do wybierania żagli na kursie"],correct:1},
+{c:"Budowa jachtu",q:"Szot to:",a:["lina służąca do sterowania żaglami","lina do cumowania biegnąca od dziobu jachtu do przodu lub od rufy do tył","linka do podnoszenia żagli lub drzewc"],correct:0},
+{c:"Budowa jachtu",q:"Zadaniem obciągacza bomu jest:",a:["zapobieganie unoszeniu bomu, gdy wiatr uderza w żagiel w kursach pełnych","naciąganie rogu halsowego żagla","żadna odpowiedź nie jest prawidłowa"],correct:0},
+{c:"Budowa jachtu",q:"Hals to:",a:["krótka linka mocująca róg halsowy grota do masztu lub róg halsowy foka do sztagownika","nitki na żaglu pokazujące przepływ wiatru","żadna odpowiedź nie jest prawidłowa"],correct:0},
+{c:"Budowa jachtu",q:"Przed uruchomieniem silnika należy:",a:["włączyć bieg do przodu lub do tyłu","otworzyć odpowietrznik zbiornika paliwa","wyciągnąć pędnik z wody"],correct:1},
+{c:"Budowa jachtu",q:"Podczas pracy silnika należy:",a:["ściągnąć obudowę w celu poprawienia chłodzenia","sprawdzać, czy z otworu pod pokrywą silnika wypływa struga wody","zwiększyć ssanie w celu poprawienia smarowania silnika"],correct:1},
+{c:"Budowa jachtu",q:"Do silnika dwusuwowego stosujemy:",a:["benzynę bez oleju","benzynę zmieszaną z olejem w podanych przez producenta proporcjach","ropę (diesel)"],correct:1},
+{c:"Budowa jachtu",q:"Do silnika czterosuwowego gaźnikowego stosujemy:",a:["benzynę bez oleju","benzynę zmieszaną z olejem","ropę (diesel)"],correct:0},
+{c:"Budowa jachtu",q:"Po uruchomieniu silnika należy:",a:["wyłączyć ssanie, sprawdzić czy z otworu pod pokrywą silnika wypływa struga wody","dopompować paliwo do pompy","zwiększyć mocno obroty, aby silnik nie zgasł przy włączaniu biegu"],correct:0},
+{c:"Budowa jachtu",q:"W jachtach morskich wodę ze zbiornika instalacji ściekowej usuwamy:",a:["w porcie do specjalnego zbiornika","po wypłynięciu z portu wylewamy za burtę","po wypłynięciu z portu wylewamy za burtę po dodaniu specjalnych środków chemicznych"],correct:0},
+{c:"Budowa jachtu",q:"W celu uruchomienia kuchenki gazowej w pierwszej kolejności:",a:["zapalamy zapałkę","otwieramy zawór przy butli","otwieramy zawór przy kuchence"],correct:1},
+{c:"Budowa jachtu",q:"Kończąc użytkowanie kuchenki gazowej w pierwszej kolejności:",a:["zestawiamy naczynia z kuchenki","zamykamy zawór przy butli, czekając aż zgaśnie płomień na kuchence","zamykamy zawór przy kuchence"],correct:1}
+];
+
+/* ============================================================
+   STATE & LOGIC
+   ============================================================ */
+const TOTAL_QUESTIONS = 75;
+const PASS_THRESHOLD = 65;
+
+let examQuestions = [];
+let answers = []; // null = skipped/unanswered, otherwise selected index
+let currentIdx = 0;
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function startExam(){
+  if(QUESTIONS.length < TOTAL_QUESTIONS){
+    alert("Baza zawiera tylko "+QUESTIONS.length+" pytań. Wymagane: "+TOTAL_QUESTIONS);
+    return;
+  }
+  examQuestions = shuffle(QUESTIONS).slice(0, TOTAL_QUESTIONS);
+  // Also shuffle the answer order within each question, but keep track of which is correct
+  examQuestions = examQuestions.map(q => {
+    const indexed = q.a.map((opt, idx) => ({opt, idx}));
+    const shuffled = shuffle(indexed);
+    return {
+      c: q.c,
+      q: q.q,
+      a: shuffled.map(x => x.opt),
+      correct: shuffled.findIndex(x => x.idx === q.correct)
+    };
+  });
+  answers = new Array(TOTAL_QUESTIONS).fill(null);
+  currentIdx = 0;
+  showScreen('screen-exam');
+  renderQuestion();
+}
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function renderQuestion(){
+  const q = examQuestions[currentIdx];
+  document.getElementById('q-num').textContent = currentIdx + 1;
+  document.getElementById('q-cat').textContent = q.c;
+  document.getElementById('q-text').textContent = q.q;
+  document.getElementById('bar-fill').style.width = ((currentIdx) / TOTAL_QUESTIONS * 100) + '%';
+
+  const optsContainer = document.getElementById('q-options');
+  optsContainer.innerHTML = '';
+  q.a.forEach((option, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt' + (answers[currentIdx] === i ? ' selected' : '');
+    btn.textContent = option;
+    btn.onclick = () => selectOption(i);
+    optsContainer.appendChild(btn);
+  });
+
+  updateNextButton();
+}
+
+function selectOption(i){
+  answers[currentIdx] = i;
+  renderQuestion();
+}
+
+function updateNextButton(){
+  const btn = document.getElementById('next-btn');
+  const hasAnswer = answers[currentIdx] !== null;
+  btn.disabled = !hasAnswer;
+  btn.style.opacity = hasAnswer ? '1' : '0.4';
+  btn.style.cursor = hasAnswer ? 'pointer' : 'not-allowed';
+  // Last question: change label
+  if(currentIdx === TOTAL_QUESTIONS - 1){
+    btn.innerHTML = 'Zakończ test <span class="arrow">→</span>';
+  } else {
+    btn.innerHTML = 'Dalej <span class="arrow">→</span>';
+  }
+}
+
+function nextQuestion(){
+  if(answers[currentIdx] === null) return;
+  if(currentIdx === TOTAL_QUESTIONS - 1){
+    finishExam();
+  } else {
+    currentIdx++;
+    renderQuestion();
+  }
+}
+
+function skipQuestion(){
+  if(currentIdx === TOTAL_QUESTIONS - 1){
+    finishExam();
+  } else {
+    currentIdx++;
+    renderQuestion();
+  }
+}
+
+function finishExam(){
+  let correct = 0, wrong = 0, skipped = 0;
+  const mistakes = [];
+
+  examQuestions.forEach((q, i) => {
+    if(answers[i] === null){
+      skipped++;
+      mistakes.push({q, userAnswer: null, idx: i});
+    } else if(answers[i] === q.correct){
+      correct++;
+    } else {
+      wrong++;
+      mistakes.push({q, userAnswer: answers[i], idx: i});
+    }
+  });
+
+  // Render results
+  document.getElementById('score-correct').textContent = correct;
+  document.getElementById('score-pct').textContent = Math.round(correct/TOTAL_QUESTIONS*100) + '% poprawnych';
+  document.getElementById('stat-correct').textContent = correct;
+  document.getElementById('stat-wrong').textContent = wrong;
+  document.getElementById('stat-skipped').textContent = skipped;
+
+  const verdictEl = document.getElementById('verdict');
+  const verdictSub = document.getElementById('verdict-sub');
+  if(correct >= PASS_THRESHOLD){
+    verdictEl.textContent = 'Zdane';
+    verdictEl.className = 'verdict pass';
+    verdictSub.textContent = 'Gratulacje — wynik powyżej progu '+PASS_THRESHOLD+'/'+TOTAL_QUESTIONS;
+  } else {
+    verdictEl.textContent = 'Niezdane';
+    verdictEl.className = 'verdict fail';
+    verdictSub.textContent = 'Brakuje '+(PASS_THRESHOLD - correct)+' pkt do progu '+PASS_THRESHOLD+'/'+TOTAL_QUESTIONS;
+  }
+
+  // Render mistakes
+  const mistakesList = document.getElementById('mistakes-list');
+  const mistakesSection = document.getElementById('mistakes-section');
+  mistakesList.innerHTML = '';
+
+  if(mistakes.length === 0){
+    mistakesSection.querySelector('.mistakes-header').textContent = 'Komplet poprawnych odpowiedzi';
+    mistakesSection.querySelector('.mistakes-sub').textContent = '— wynik bez błędów —';
+    mistakesList.innerHTML = '<div class="all-correct">⚓ Brawo. Wszystkie 75 pytań rozwiązanych poprawnie.</div>';
+  } else {
+    mistakesSection.querySelector('.mistakes-header').textContent = 'Pytania do przerobienia ('+mistakes.length+')';
+    mistakesSection.querySelector('.mistakes-sub').textContent = '— przejrzyj poniższe i utrwal materiał —';
+    mistakes.forEach(({q, userAnswer, idx}) => {
+      const div = document.createElement('div');
+      div.className = 'mistake' + (userAnswer === null ? ' unanswered' : '');
+      const userText = userAnswer === null
+        ? '<div class="mistake-row skipped"><div class="label">Pominięte</div><div class="text">— nie udzielono odpowiedzi —</div></div>'
+        : '<div class="mistake-row wrong"><div class="label">Twoja odp.</div><div class="text">'+escapeHtml(q.a[userAnswer])+'</div></div>';
+
+      div.innerHTML =
+        '<div class="mistake-cat">'+escapeHtml(q.c)+' · pyt. '+(idx+1)+'</div>'+
+        '<div class="mistake-q">'+escapeHtml(q.q)+'</div>'+
+        userText +
+        '<div class="mistake-row right"><div class="label">Poprawna</div><div class="text">'+escapeHtml(q.a[q.correct])+'</div></div>';
+      mistakesList.appendChild(div);
+    });
+  }
+
+  showScreen('screen-results');
+}
+
+function escapeHtml(s){
+  return String(s)
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;')
+    .replace(/'/g,'&#39;');
+}
+
+function goHome(){
+  showScreen('screen-start');
+}
+
+// Podpinanie eventów po załadowaniu DOM (kompatybilne ze wszystkimi przeglądarkami,
+// także przy plikach otwieranych lokalnie przez file://)
+function initApp(){
+  try {
+    document.getElementById('btn-start').addEventListener('click', startExam);
+    document.getElementById('btn-skip').addEventListener('click', skipQuestion);
+    document.getElementById('next-btn').addEventListener('click', nextQuestion);
+    document.getElementById('btn-restart').addEventListener('click', startExam);
+    document.getElementById('btn-home').addEventListener('click', goHome);
+    console.log('✓ Aplikacja gotowa. Pytań w bazie: ' + QUESTIONS.length);
+  } catch(err){
+    // Jeśli cokolwiek pójdzie nie tak, pokaż błąd na ekranie zamiast cichej awarii
+    const body = document.body;
+    const errDiv = document.createElement('div');
+    errDiv.style.cssText = 'position:fixed;top:0;left:0;right:0;background:#c0392b;color:#fff;padding:16px;font-family:monospace;font-size:13px;z-index:9999';
+    errDiv.textContent = 'Błąd inicjalizacji: ' + err.message;
+    body.appendChild(errDiv);
+    console.error(err);
+  }
+}
+
+if(document.readyState === 'loading'){
+  document.addEventListener('DOMContentLoaded', initApp);
+} else {
+  initApp();
+}
+</script>
+
+</body>
+</html>
